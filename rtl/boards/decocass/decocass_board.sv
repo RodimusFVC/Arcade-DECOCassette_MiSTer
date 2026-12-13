@@ -467,14 +467,14 @@ ctl_stick_dirs #(.MODE(0), .THRESH(7'd48)) rstick_p2(.stick(joystick_r_analog_1)
 wire [3:0] rstick0 = {rsd0[2] | joystick_0[12], rsd0[3] | joystick_0[13], rsd0[1] | joystick_0[11], rsd0[0] | joystick_0[10]};
 wire [3:0] rstick1 = {rsd1[2] | joystick_1[12], rsd1[3] | joystick_1[13], rsd1[1] | joystick_1[11], rsd1[0] | joystick_1[10]};
 wire cdsteljn_mode = (dongle_type == 4'd1) && (game_id == 8'd14);
-wire [7:0] mahjong_row;
-mahjong_panel mahjong_panel_inst (
-	.clk_sys (clk_sys),
-	.reset   (reset),
-	.ps2_key (ps2_key),
-	.mux     (coin_counter_reg[3:2]),
-	.row     (mahjong_row)
-);
+// DS Telejan mahjong panel: keyboard -> ctl_mahjong; the panel mux (coin_counter_reg[3:2]) picks the row:
+// 1 = tiles A-G, 2 = tiles H-N, 3 = Chi Pon Kan Reach Ron (bits 0-4), other = none.
+wire [28:0] mj;
+ctl_mahjong mahjong_keys (.clk(clk_sys), .ps2_key(ps2_key), .mj(mj));
+wire [7:0] mahjong_row = (coin_counter_reg[3:2] == 2'd1) ? {1'b0, mj[6:0]}
+                       : (coin_counter_reg[3:2] == 2'd2) ? {1'b0, mj[13:7]}
+                       : (coin_counter_reg[3:2] == 2'd3) ? {3'b000, mj[21], mj[20], mj[17], mj[18], mj[19]}
+                       :                                    8'h00;
 assign in0 = cdsteljn_mode ? mahjong_row
            : ctower_mode   ? {joystick_0[2], joystick_0[3], joystick_0[1:0], rstick0}
                            : {2'b00, joystick_0[5:4], joystick_0[2], joystick_0[3], joystick_0[1:0]};

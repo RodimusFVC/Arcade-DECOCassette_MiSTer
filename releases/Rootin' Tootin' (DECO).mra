@@ -41,4 +41,15 @@
         <dip bits="28,29" name="Type of Tape" ids="MT Big,inv,inv,MD Small"/>
         <dip bits="30" name="Cabinet" ids="Upright,Cocktail"/>
     </switches>
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            09 10 80 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 00 01 00 02 00 45
+            00 00 00 03 00 01 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="3"></nvram>
 </misterromdescription>

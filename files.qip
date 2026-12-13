@@ -28,7 +28,6 @@ set_global_assignment -name VERILOG_FILE rtl/boards/decocass/mcu/mcu_tape_iface.
 set_global_assignment -name VERILOG_FILE rtl/boards/decocass/mcu/plaid_load.v
 
 set_global_assignment -name VERILOG_FILE rtl/boards/decocass/io/inputs.v
-set_global_assignment -name VERILOG_FILE rtl/boards/decocass/io/mahjong_panel.v
 set_global_assignment -name VERILOG_FILE rtl/boards/decocass/io/watchdog.v
 
 set_global_assignment -name VERILOG_FILE rtl/boards/decocass/dongle/dongle_mux.v

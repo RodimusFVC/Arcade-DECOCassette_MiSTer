@@ -45,4 +45,14 @@
     </switches>
 
     <buttons names="Button 1,Button 2,Coin,Start 1P,Start 2P,Pause" default="A,B,Select,Start,R,L"/>
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            02 E3 80 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 00 32 00 24 00 12
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="36"></nvram>
 </misterromdescription>
